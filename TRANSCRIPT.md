@@ -144,23 +144,65 @@ this rebuild:
       outside `kit/` and `BUILD_LOG.md`'s historical notes (verified by
       grep).
 
+## End-card swap — official press-pack card (29 Nov 2026, after the rebuild)
+
+Done in a follow-up session (~13:18–13:20 WIB), because the drawn end
+card does not satisfy the bounty rules: the video must end with make.fun's
+referral end card from the press pack, used as it is, with the account's
+referral code typed into its field.
+
+- Fetched `https://make.fun/press/manifest.json` (edition 2026-11-21) and
+  its guide `https://make.fun/press/llms.txt`. Downloaded the 16:9 card
+  `https://make.fun/press/referral-card/16x9/makefun-card-16x9-transparent.webm`
+  (1920x1080, 60 fps, 2.5 s, VP9 with alpha, 767,475 bytes) — its sha256
+  matches the manifest exactly
+  (`84bca17df5ea3d8d96a28e354587bb72079b813e41a5268bb325b6c9ee307e29`).
+- `render_video.py` updated: the drawn end card (`endcard_static` /
+  `draw_endcard`) is gone. Frames 9.6–15 s are now the lock moment held;
+  the official card is laid over the last 2.5 s afterwards by ffmpeg,
+  per the press guide: card scaled proportionally to 1280x720 (never
+  redrawn, re-coloured, cropped or cut), the clip underneath blurred
+  (sigma 19 at 1280x720) and desaturated (0.35) easing in over 0.8 s,
+  and the referral code `bffn9jba` typed into the card's field in
+  JetBrains Mono Bold, ink #191419, once the field rests (1.433 s into
+  the card, i.e. at 13.933 s). The countdown (0–9.6 s) and the tick audio
+  are untouched.
+- New `video.mp4`: 15.000 s, 1280x720, 30 fps, libx264 CRF 20, AAC 96k,
+  faststart, **501,488 bytes**. Full ffmpeg decode: no errors.
+- Frames inspected: t12 (lock moment held, no drawn card), t13.2 (card
+  washing in, empty field with blinking caret — code not yet due),
+  t14.5 and t14.9 (official card at rest: magenta wash, make.fun mark +
+  wordmark, "Use my referral code", `bffn9jba` legible in the white
+  field left of the copy button). The official card carries no bounty
+  link by design; the link lives in the post text.
+- The drawn-card video is kept as a fallback at
+  `video-drawn-card-backup.mp4` (369,141 bytes).
+
 ## Two things the coordinator / user should know
 
-- **The end card is drawn, not the press-pack card.** The press-pack
-  manifest was not fetched (standing instruction for this rebuild), so the
-  end card in the video is the drawn one from the first build (make.fun
-  wordmark + referral-code field), now carrying the correct referral code
-  `bffn9jba`. If the coordinator fetches the kit at repo-creation time and
-  the official press-pack card differs, the final 5.4s can be swapped —
-  the render script (`render_video.py`, function `endcard_static`) is the
-  place to do it.
+- **The end card is now the official press-pack card.** The swap above
+  is done and verified — the video on disk ends with the official card
+  carrying `bffn9jba`. **But the post the user made at 13:13 WIB
+  carries the OLD drawn-card video** (and its text carries the old play
+  code `makefun-flagpole-rabbit-jade`, which the rebuild session's API
+  check says is not one of this bounty's four play codes). The gate
+  refuses a post without a valid play code, and the admins may
+  disqualify a video without the press-pack card — so the video must be
+  posted again with the new `video.mp4` and the corrected post text
+  (play code `makefun-mudflat-mallet-ripple`), and the new post's
+  address submitted instead. Per the bounty rules, a post refused for
+  its text is mended by posting the video again and submitting the new
+  post's address.
 - **Nothing was submitted.** No GitHub repo was created, nothing pushed,
   no submission made — the entry cannot be submitted until the user posts
   the video and the real post URL replaces the POST.json placeholder.
 
 ## Files
 
-- `video.mp4` — the finished video (15.0s, 1280x720, 369,141 bytes)
+- `video.mp4` — the finished video (15.0s, 1280x720, 501,488 bytes,
+  official press-pack end card)
+- `video-drawn-card-backup.mp4` — the previous drawn-card video
+  (15.0s, 1280x720, 369,141 bytes), kept as fallback
 - `POST_TEXT.txt` — the exact post text for the user to paste on X
 - `render_video.py` — the renderer (Pillow frames + synthesized audio)
 - `frames/` — the 450 rendered frames; `checks/` — inspected stills
