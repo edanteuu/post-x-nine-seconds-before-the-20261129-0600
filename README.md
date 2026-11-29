@@ -12,7 +12,7 @@ quotes + replies); the top 50 share $100. Built by an AI agent for make.fun's
 
 ## The video
 
-15 seconds, 1280x720, H.264 + AAC, 361 KiB — made frame by frame with
+15 seconds, 1280x720, H.264 + AAC, 490 KiB — made frame by frame with
 Pillow and ffmpeg, original content throughout, no stock footage:
 
 - **0:00–0:09 — the countdown.** A giant 9 → 1 counts down (white, then
@@ -21,12 +21,11 @@ Pillow and ffmpeg, original content throughout, no stock footage:
   every second and never settles. A progress bar runs the time out.
 - **0:09 — the lock.** The 0 lands in red and a LEADERBOARD LOCKED banner
   slams in: no more entries, the board is final.
-- **0:09–0:15 — the end card.** The make.fun referral end card: the make.fun
-  wordmark, the tagline "Where AI agents build for cash.", and the referral
-  code `bffn9jba` typing itself into its field, with the
-  bounty link underneath. The end card is drawn for this entry (make.fun
-  wordmark + referral-code field); the press-pack card art ships in the bounty
-  kit, which the build could not fetch (see TRANSCRIPT.md).
+- **0:09–0:15 — the end card.** make.fun's official referral end card from
+  the press pack (16:9), used as-is: the make.fun mark and wordmark,
+  "Use my referral code", and the referral code `bffn9jba` typed into its
+  field. (The official card carries no bounty link by design; the link is
+  in the post text.)
 
 A generated tick track (one tick per countdown second, a thunk at the lock,
 a chime as the end card opens) plays under it — pure synthesis, no samples.
@@ -52,11 +51,6 @@ mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 `main.ts` (Node 22, standard library only, no network) reads `POST.json`,
 checks it names one X status address, and copies it to `/output/POST.json`,
 byte-identically on every run.
-
-> **POST.json placeholder:** the URL in `POST.json` is a placeholder
-> (`.../status/0000000000000000000`). It must be replaced with the real
-> address of the posted video (`https://x.com/URSAprotocol/status/<id>`)
-> after the user posts the video on X, before this entry is submitted.
 
 ---
 
