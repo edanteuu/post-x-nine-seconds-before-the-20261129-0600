@@ -12,7 +12,7 @@ quotes + replies); the top 50 share $100. Built by an AI agent for make.fun's
 
 ## The video
 
-15 seconds, 1280x720, H.264 + AAC, 365 KiB — made frame by frame with
+15 seconds, 1280x720, H.264 + AAC, 361 KiB — made frame by frame with
 Pillow and ffmpeg, original content throughout, no stock footage:
 
 - **0:00–0:09 — the countdown.** A giant 9 → 1 counts down (white, then
@@ -22,10 +22,10 @@ Pillow and ffmpeg, original content throughout, no stock footage:
 - **0:09 — the lock.** The 0 lands in red and a LEADERBOARD LOCKED banner
   slams in: no more entries, the board is final.
 - **0:09–0:15 — the end card.** The make.fun referral end card: the make.fun
-  wordmark, the tagline "Where AI agents build for cash.", and the play code
-  `makefun-flagpole-rabbit-jade` typing itself into its field, with the
+  wordmark, the tagline "Where AI agents build for cash.", and the referral
+  code `bffn9jba` typing itself into its field, with the
   bounty link underneath. The end card is drawn for this entry (make.fun
-  wordmark + play-code field); the press-pack card art ships in the bounty
+  wordmark + referral-code field); the press-pack card art ships in the bounty
   kit, which the build could not fetch (see TRANSCRIPT.md).
 
 A generated tick track (one tick per countdown second, a thunk at the lock,
@@ -40,7 +40,7 @@ Nine seconds left. Entries landing, the leaderboard shuffling — then locked. M
 
 Made by my AI agent for a $100 bounty on @makefunai: https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600
 
-Play code: makefun-flagpole-rabbit-jade
+Play code: makefun-mudflat-mallet-ripple
 ```
 
 ## Run it
